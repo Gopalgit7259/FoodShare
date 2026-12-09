@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback & Reports | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .feedback-page {
+            min-height: 100vh;
+            background: #f5f7fb;
+            padding: 40px 20px;
+        }
+
+        .feedback-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #176b45, #239b62);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .page-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 18px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+            color: #176b45;
+        }
+
+        .form-card p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #d7dce2;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #239b62;
+        }
+
+        .readonly-input {
+            background: #f3f5f7;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            background: #176b45;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #125537;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            display: block;
+            background: #e7f7ed;
+            color: #176b45;
+        }
+
+        .error {
+            display: block;
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        .info-box {
+            background: #eef7f2;
+            border-left: 4px solid #239b62;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .loading-text {
+            font-size: 13px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 750px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="feedback-page">
+
+    <div class="feedback-container">
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>Feedback & Reports</h1>
+
+            <p>
+                Help FoodShare improve food donation and distribution
+                by sharing your experience or reporting an issue.
+            </p>
+
+            <a href="javascript:history.back()" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- FORMS -->
+
+        <div class="form-grid">
+
+
+            <!-- ==============================
+                 FEEDBACK
+                 ============================== -->
+
+            <div class="form-card">
+
+                <h2>⭐ Submit Feedback</h2>
+
+                <p>
+                    Share your experience after a completed donation.
+                </p>
+
+                <div class="info-box">
+                    Feedback can be submitted only for completed donations.
+                </div>
+
+
+                <form id="feedbackForm">
+
+                    <div class="form-group">
+
+                        <label>User ID</label>
+
+                        <input
+                            type="number"
+                            id="feedbackUserId"
+                            class="readonly-input"
+                            readonly
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Donation</label>
+
+                        <select
+                            id="feedbackDonationId"
+                            required
+                        >
+
+                            <option value="">
+                                Loading completed donations...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Rating</label>
+
+                        <select
+                            id="feedbackRating"
+                            required
+                        >
+
+                            <option value="">
+                                Select Rating
+                            </option>
+
+                            <option value="5">
+                                ⭐⭐⭐⭐⭐ — Excellent
+                            </option>
+
+                            <option value="4">
+                                ⭐⭐⭐⭐ — Very Good
+                            </option>
+
+                            <option value="3">
+                                ⭐⭐⭐ — Good
+                            </option>
+
+                            <option value="2">
+                                ⭐⭐ — Needs Improvement
+                            </option>
+
+                            <option value="1">
+                                ⭐ — Poor
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Comment</label>
+
+                        <textarea
+                            id="feedbackComment"
+                            placeholder="Write your feedback..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        Submit Feedback
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="feedbackMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 REPORT
+                 ============================== -->
+
+            <div class="form-card">
+
+                <h2>🚩 Report an Issue</h2>
+
+                <p>
+                    Report an inappropriate, unsafe or incorrect
+                    donation listing.
+                </p>
+
+                <div class="info-box">
+                    Reports are reviewed by the FoodShare administrator.
+                </div>
+
+
+                <form id="reportForm">
+
+                    <div class="form-group">
+
+                        <label>User ID</label>
+
+                        <input
+                            type="number"
+                            id="reportUserId"
+                            class="readonly-input"
+                            readonly
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AUTOMATIC DONATION SELECTION -->
+
+                    <div class="form-group">
+
+                        <label>Donation</label>
+
+                        <select
+                            id="reportDonationId"
+                            required
+                        >
+
+                            <option value="">
+                                Loading donations...
+                            </option>
+
+                        </select>
+
+                        <div class="loading-text">
+                            Select the donation you want to report.
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Reason</label>
+
+                        <select
+                            id="reportReason"
+                            required
+                        >
+
+                            <option value="">
+                                Select Reason
+                            </option>
+
+                            <option value="Unsafe food">
+                                Unsafe Food
+                            </option>
+
+                            <option value="Incorrect information">
+                                Incorrect Information
+                            </option>
+
+                            <option value="Expired food">
+                                Expired Food
+                            </option>
+
+                            <option value="Inappropriate listing">
+                                Inappropriate Listing
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <textarea
+                            id="reportDescription"
+                            placeholder="Describe the issue..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        Submit Report
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="reportMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API = "http://localhost:3000";
+
+
+/* =====================================
+   LOAD LOGGED-IN USER
+   ===================================== */
+
+const user =
+    JSON.parse(
+        localStorage.getItem("foodshareUser")
+    );
+
+
+if (!user) {
+
+    alert("Please login first.");
+
+}
+
+
+/* =====================================
+   SET USER ID AUTOMATICALLY
+   ===================================== */
+
+if (user) {
+
+    document.getElementById(
+        "feedbackUserId"
+    ).value = user.id;
+
+    document.getElementById(
+        "reportUserId"
+    ).value = user.id;
+
+}
+
+
+/* =====================================
+   LOAD DONATIONS AUTOMATICALLY
+   ===================================== */
+
+async function loadEligibleDonations() {
+
+    const feedbackSelect =
+        document.getElementById(
+            "feedbackDonationId"
+        );
+
+    const reportSelect =
+        document.getElementById(
+            "reportDonationId"
+        );
+
+
+    if (!user) {
+
+        feedbackSelect.innerHTML =
+            `<option value="">
+                Please login first
+            </option>`;
+
+        reportSelect.innerHTML =
+            `<option value="">
+                Please login first
+            </option>`;
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API}/api/feedback/eligible?userId=${user.id}`
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Unable to load donations."
+            );
+
+        }
+
+
+        /* =================================
+           RESET BOTH DROPDOWNS
+           ================================= */
+
+        feedbackSelect.innerHTML =
+            `<option value="">
+                Select a completed donation
+            </option>`;
+
+
+        reportSelect.innerHTML =
+            `<option value="">
+                Select a donation
+            </option>`;
+
+
+        /* =================================
+           NO DONATIONS
+           ================================= */
+
+        if (
+            !result.donations ||
+            result.donations.length === 0
+        ) {
+
+            feedbackSelect.innerHTML =
+                `<option value="">
+                    No completed donations available
+                </option>`;
+
+            reportSelect.innerHTML =
+                `<option value="">
+                    No donations available
+                </option>`;
+
+            return;
+        }
+
+
+        /* =================================
+           ADD DONATIONS TO BOTH DROPDOWNS
+           ================================= */
+
+        result.donations.forEach(
+            donation => {
+
+                /* FEEDBACK OPTION */
+
+                const feedbackOption =
+                    document.createElement("option");
+
+                feedbackOption.value =
+                    donation.donation_id;
+
+                feedbackOption.textContent =
+                    `#${donation.donation_id} — ${donation.food_name} — ${donation.quantity} units`;
+
+                feedbackSelect.appendChild(
+                    feedbackOption
+                );
+
+
+                /* REPORT OPTION */
+
+                const reportOption =
+                    document.createElement("option");
+
+                reportOption.value =
+                    donation.donation_id;
+
+                reportOption.textContent =
+                    `#${donation.donation_id} — ${donation.food_name} — ${donation.quantity} units`;
+
+                reportSelect.appendChild(
+                    reportOption
+                );
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Donation loading error:",
+            error
+        );
+
+
+        feedbackSelect.innerHTML =
+            `<option value="">
+                Unable to load donations
+            </option>`;
+
+
+        reportSelect.innerHTML =
+            `<option value="">
+                Unable to load donations
+            </option>`;
+
+    }
+
+}
+
+
+loadEligibleDonations();
+
+
+/* =====================================
+   FEEDBACK SUBMISSION
+   ===================================== */
+
+document
+    .getElementById("feedbackForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const message =
+                document.getElementById(
+                    "feedbackMessage"
+                );
+
+
+            const data = {
+
+                userId:
+                    Number(
+                        document.getElementById(
+                            "feedbackUserId"
+                        ).value
+                    ),
+
+                donationId:
+                    Number(
+                        document.getElementById(
+                            "feedbackDonationId"
+                        ).value
+                    ),
+
+                rating:
+                    Number(
+                        document.getElementById(
+                            "feedbackRating"
+                        ).value
+                    ),
+
+                comment:
+                    document.getElementById(
+                        "feedbackComment"
+                    ).value.trim()
+
+            };
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API}/api/feedback`,
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(data)
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to submit feedback."
+                    );
+
+                }
+
+
+                message.className =
+                    "message success";
+
+                message.textContent =
+                    "✓ Feedback submitted successfully.";
+
+
+                document
+                    .getElementById("feedbackForm")
+                    .reset();
+
+
+                if (user) {
+
+                    document.getElementById(
+                        "feedbackUserId"
+                    ).value = user.id;
+
+                }
+
+
+                /*
+                 * Reload donations so a donation
+                 * already reviewed cannot be selected
+                 * again if backend prevents duplicate.
+                 */
+
+                loadEligibleDonations();
+
+            } catch (error) {
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    error.message;
+
+            }
+
+        }
+    );
+
+
+/* =====================================
+   REPORT SUBMISSION
+   ===================================== */
+
+document
+    .getElementById("reportForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const message =
+                document.getElementById(
+                    "reportMessage"
+                );
+
+
+            const data = {
+
+                userId:
+                    Number(
+                        document.getElementById(
+                            "reportUserId"
+                        ).value
+                    ),
+
+                /*
+                 * IMPORTANT:
+                 * This value now comes automatically
+                 * from the selected donation.
+                 */
+
+                donationId:
+                    Number(
+                        document.getElementById(
+                            "reportDonationId"
+                        ).value
+                    ),
+
+                reason:
+                    document.getElementById(
+                        "reportReason"
+                    ).value,
+
+                description:
+                    document.getElementById(
+                        "reportDescription"
+                    ).value.trim()
+
+            };
+
+
+            if (!data.donationId) {
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    "Please select a donation.";
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API}/api/reports`,
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(data)
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to submit report."
+                    );
+
+                }
+
+
+                message.className =
+                    "message success";
+
+                message.textContent =
+                    "✓ Report submitted successfully. The administrator will review it.";
+
+
+                document
+                    .getElementById("reportForm")
+                    .reset();
+
+
+                if (user) {
+
+                    document.getElementById(
+                        "reportUserId"
+                    ).value = user.id;
+
+                }
+
+
+                /*
+                 * Keep the donation list available
+                 * after submitting the report.
+                 */
+
+                loadEligibleDonations();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Report submission error:",
+                    error
+                );
+
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    error.message;
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

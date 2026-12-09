@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="auth-page">
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 FoodShare
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#how">How It Works</a>
+
+            <a href="index.html#impact">Impact</a>
+
+            <a href="index.html#about">About</a>
+
+            <a class="login-btn" href="login.html">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- REGISTRATION -->
+
+    <main class="auth-container">
+
+        <div class="register-card">
+
+            <!-- LEFT INFORMATION -->
+
+            <div class="register-info">
+
+                <div class="auth-icon">
+                    🤝
+                </div>
+
+                <h1>
+                    Join FoodShare
+                </h1>
+
+                <p>
+                    Become part of a community working together
+                    to reduce food waste and support people in need.
+                </p>
+
+
+                <div class="join-points">
+
+                    <div>
+                        <span>✓</span>
+                        Donate surplus food
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Connect with NGOs
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Volunteer for pickups
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Track community impact
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <div class="register-form">
+
+                <div class="form-heading">
+
+                    <span>
+                        CREATE ACCOUNT
+                    </span>
+
+                    <h2>
+                        Register
+                    </h2>
+
+                    <p>
+                        Fill in your details to create your account.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter phone number"
+                                maxlength="10"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="registerEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="form-group">
+
+                        <label for="registerRole">
+                            Register As
+                        </label>
+
+                        <select
+                            id="registerRole"
+                            name="role"
+                            required
+                        >
+
+                            <option value="">
+                                Select your role
+                            </option>
+
+                            <option value="donor">
+                                Donor
+                            </option>
+
+                            <option value="ngo">
+                                NGO
+                            </option>
+
+                            <option value="volunteer">
+                                Volunteer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ORGANIZATION -->
+
+                    <div
+                        class="form-group"
+                        id="organizationGroup"
+                    >
+
+                        <label for="organization">
+                            Organization Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="organization"
+                            name="organization"
+                            placeholder="Enter organization name"
+                        >
+
+                        <small>
+                            Required for NGO registration.
+                        </small>
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="address">
+                            Address / Location
+                        </label>
+
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="3"
+                            placeholder="Enter your address or service location"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="registerPassword">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Confirm password"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                required
+                            >
+
+                            I agree to the FoodShare
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                    >
+                        Create FoodShare Account
+                    </button>
+
+
+                </form>
+
+
+                <div class="register-link">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login Here
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🍲 FoodShare
+        </div>
+
+        <p>
+            Food Waste Donation & Distribution System
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodShare | Community Engagement Project
+        </p>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="auth-page">
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 FoodShare
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#how">How It Works</a>
+
+            <a href="index.html#impact">Impact</a>
+
+            <a href="index.html#about">About</a>
+
+            <a class="register-btn" href="register.html">
+                Register
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- LOGIN SECTION -->
+
+    <main class="auth-container">
+
+
+        <div class="auth-card">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="auth-info">
+
+                <div class="auth-icon">
+                    🍲
+                </div>
+
+                <h1>
+                    Welcome Back
+                </h1>
+
+                <p>
+                    Login to your FoodShare account and
+                    continue making a difference in your community.
+                </p>
+
+
+                <div class="role-info">
+
+                    <div>
+                        <strong>Donor</strong>
+                        <span>Donate surplus food</span>
+                    </div>
+
+                    <div>
+                        <strong>NGO</strong>
+                        <span>Request available donations</span>
+                    </div>
+
+                    <div>
+                        <strong>Volunteer</strong>
+                        <span>Manage pickup activities</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="login-form">
+
+
+                <div class="form-heading">
+
+                    <span>
+                        ACCOUNT LOGIN
+                    </span>
+
+                    <h2>
+                        Sign In
+                    </h2>
+
+                    <p>
+                        Enter your account details below.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- ROLE -->
+
+                    <div class="form-group">
+
+                        <label for="role">
+                            Login As
+                        </label>
+
+                        <select id="role" name="role" required>
+
+                            <option value="">
+                                Select your role
+                            </option>
+
+                            <option value="donor">
+                                Donor
+                            </option>
+
+                            <option value="ngo">
+                                NGO
+                            </option>
+
+                            <option value="volunteer">
+                                Volunteer
+                            </option>
+
+                            <option value="admin">
+                                Administrator
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- REMEMBER -->
+
+                    <div class="form-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="remember"
+                            >
+
+                            Remember me
+
+                        </label>
+
+                        <a href="#">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                    >
+                        Login to FoodShare
+                    </button>
+
+
+                </form>
+
+
+
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Create Account
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🍲 FoodShare
+        </div>
+
+        <p>
+            Food Waste Donation & Distribution System
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodShare | Community Engagement Project
+        </p>
+
+    </footer>
+
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

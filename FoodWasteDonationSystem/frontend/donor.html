@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 FoodShare
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="#" id="donorName">
+                Donor
+            </a>
+
+            <button
+                class="logout-btn"
+                id="logoutBtn"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <main class="dashboard-container">
+
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <span class="badge">
+                    DONOR DASHBOARD
+                </span>
+
+                <h1>
+                    Welcome, <span id="welcomeName">Donor</span>
+                </h1>
+
+                <p>
+                    Manage your surplus food donations
+                    and track their progress.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="showDonationForm"
+            >
+                + Donate Food
+            </button>
+
+        </div>
+
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🍱
+                </div>
+
+                <div>
+
+                    <h3 id="totalDonations">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Donations
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🟢
+                </div>
+
+                <div>
+
+                    <h3 id="activeDonations">
+                        0
+                    </h3>
+
+                    <p>
+                        Active Donations
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div>
+
+                    <h3 id="completedDonations">
+                        0
+                    </h3>
+
+                    <p>
+                        Completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🍽️
+                </div>
+
+                <div>
+
+                    <h3 id="totalMeals">
+                        0
+                    </h3>
+
+                    <p>
+                        Meals Donated
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DONATION FORM -->
+
+        <section
+            class="dashboard-card donation-form-card"
+            id="donationFormSection"
+        >
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span>
+                        NEW DONATION
+                    </span>
+
+                    <h2>
+                        Donate Surplus Food
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <form id="donationForm">
+
+
+                <div class="form-row">
+
+
+                    <!-- FOOD NAME -->
+
+                    <div class="form-group">
+
+                        <label for="foodName">
+                            Food Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="foodName"
+                            placeholder="e.g. Rice, Dal & Vegetables"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity / Meal Packets *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            min="1"
+                            placeholder="e.g. 30"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-row">
+
+
+                    <!-- FOOD TYPE -->
+
+                    <div class="form-group">
+
+                        <label for="foodType">
+                            Food Type *
+                        </label>
+
+                        <select
+                            id="foodType"
+                            required
+                        >
+
+                            <option value="">
+                                Select food type
+                            </option>
+
+                            <option value="vegetarian">
+                                Vegetarian
+                            </option>
+
+                            <option value="non-vegetarian">
+                                Non-Vegetarian
+                            </option>
+
+                            <option value="mixed">
+                                Mixed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PREPARED TIME -->
+
+                    <div class="form-group">
+
+                        <label for="preparedTime">
+                            Prepared Time *
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            id="preparedTime"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AVAILABLE UNTIL -->
+
+                <div class="form-group">
+
+                    <label for="availableUntil">
+                        Available Until *
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        id="availableUntil"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Pickup Location *
+                    </label>
+
+                    <textarea
+                        id="location"
+                        rows="3"
+                        placeholder="Enter the food pickup location"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- NOTES -->
+
+                <div class="form-group">
+
+                    <label for="donationNotes">
+                        Additional Notes
+                    </label>
+
+                    <textarea
+                        id="donationNotes"
+                        rows="3"
+                        placeholder="Add any important information about the food..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- FOOD SAFETY -->
+
+                <div class="safety-notice">
+
+                    <strong>
+                        ⚠ Food Safety Confirmation
+                    </strong>
+
+                    <p>
+                        Please list only food that you confirm
+                        is safe and suitable for donation.
+                        Food should be handled and transported
+                        according to applicable food-safety
+                        requirements.
+                    </p>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelDonation"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Create Donation
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- DONATION HISTORY -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span>
+                        DONATION HISTORY
+                    </span>
+
+                    <h2>
+                        Your Donations
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="donationList"
+                class="donation-list"
+            >
+
+                <div class="empty-state">
+
+                    <div>
+                        🍱
+                    </div>
+
+                    <h3>
+                        No donations yet
+                    </h3>
+
+                    <p>
+                        Your food donations will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🍲 FoodShare
+        </div>
+
+        <p>
+            Food Waste Donation & Distribution System
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodShare | Community Engagement Project
+        </p>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

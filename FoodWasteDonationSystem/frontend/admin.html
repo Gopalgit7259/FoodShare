@@ -1,0 +1,1492 @@
+<! html>
+<html laDOCTYPEng="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .admin-refresh {
+            margin-top: 20px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #176b45;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-refresh:hover {
+            background: #125537;
+        }
+
+        .admin-activity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .activity-box {
+            background: #f5f7fb;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .activity-box .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .activity-box h3 {
+            margin: 5px 0;
+            color: #176b45;
+        }
+
+        .activity-box p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .admin-status {
+            margin-top: 15px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .admin-status.success {
+            display: block;
+            background: #e7f7ed;
+            color: #176b45;
+        }
+
+        .admin-status.error {
+            display: block;
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        @media (max-width: 900px) {
+
+            .admin-activity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .admin-activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🍲 FoodShare
+    </div>
+
+    <nav>
+
+    <a href="index.html">
+        Home
+    </a>
+
+    <span class="admin-user">
+        👤 Administrator
+    </span>
+
+    <!-- ADMIN NOTIFICATIONS -->
+
+    <div
+        class="admin-notification"
+        style="
+            position:relative;
+            display:inline-block;
+            margin-right:10px;
+        "
+    >
+
+        <button
+            type="button"
+            onclick="toggleAdminNotifications()"
+            title="Notifications"
+            style="
+                position:relative;
+                background:white;
+                border:1px solid #dce5df;
+                width:42px;
+                height:42px;
+                border-radius:50%;
+                cursor:pointer;
+                font-size:20px;
+            "
+        >
+            🔔
+
+            <span
+                id="adminNotificationCount"
+                style="
+                    position:absolute;
+                    top:-5px;
+                    right:-5px;
+                    min-width:20px;
+                    height:20px;
+                    padding:0 5px;
+                    border-radius:20px;
+                    background:#b42318;
+                    color:white;
+                    font-size:11px;
+                    font-weight:700;
+                    display:none;
+                    align-items:center;
+                    justify-content:center;
+                "
+            >
+                0
+            </span>
+
+        </button>
+
+
+        <!-- NOTIFICATION PANEL -->
+
+        <div
+            id="adminNotificationPanel"
+            style="
+                display:none;
+                position:absolute;
+                right:0;
+                top:50px;
+                width:340px;
+                max-width:90vw;
+                background:white;
+                border:1px solid #e1e7e4;
+                border-radius:12px;
+                box-shadow:0 10px 30px rgba(0,0,0,0.12);
+                z-index:9999;
+                overflow:hidden;
+            "
+        >
+
+            <div
+                style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    padding:14px 16px;
+                    border-bottom:1px solid #edf1ee;
+                "
+            >
+
+                <strong>
+                    🔔 Notifications
+                </strong>
+
+                <button
+                    type="button"
+                    onclick="markAdminNotificationsRead()"
+                    style="
+                        border:none;
+                        background:none;
+                        color:#176b45;
+                        cursor:pointer;
+                        font-size:12px;
+                        font-weight:600;
+                    "
+                >
+                    Mark all read
+                </button>
+
+            </div>
+
+
+            <div
+                id="adminNotificationList"
+                style="
+                    max-height:350px;
+                    overflow-y:auto;
+                "
+            >
+
+                <div
+                    style="
+                        padding:25px;
+                        text-align:center;
+                        color:#777;
+                        font-size:14px;
+                    "
+                >
+                    No new notifications.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEEDBACK & REPORTS -->
+
+    <button
+        type="button"
+        onclick="window.location.href='admin-feedback.html'"
+        style="
+            background:#176b45;
+            color:white;
+            border:none;
+            padding:10px 16px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:600;
+            margin-right:10px;
+        "
+    >
+        ⭐ Feedback & Reports
+    </button>
+
+<!-- ANALYTICS -->
+
+<button
+    type="button"
+    onclick="window.location.href='admin-analytics.html'"
+    style="
+        background:#176b45;
+        color:white;
+        border:none;
+        padding:10px 16px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:600;
+        margin-right:10px;
+    "
+>
+    📊 Analytics
+</button>
+
+
+
+    <!-- LOGOUT -->
+
+    <button
+        class="logout-btn"
+        id="adminLogoutBtn"
+    >
+        Logout
+    </button>
+
+
+
+</nav>
+
+</header>
+
+
+<!-- =========================================
+     MAIN DASHBOARD
+========================================= -->
+
+<main class="dashboard-container">
+
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <span class="badge">
+                ADMIN DASHBOARD
+            </span>
+
+            <h1>
+                FoodShare Administration
+            </h1>
+
+            <p>
+                Monitor users, donations, pickups
+                and community impact.
+            </p>
+
+            <button
+                class="admin-refresh"
+                id="adminRefreshBtn"
+            >
+                🔄 Refresh Dashboard
+            </button>
+
+            <div
+                id="adminStatus"
+                class="admin-status"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         FIRST STATISTICS ROW
+    ====================================== -->
+
+    <section class="dashboard-stats">
+
+
+        <!-- USERS -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div>
+
+                <h3 id="totalUsers">
+                    0
+                </h3>
+
+                <p>
+                    Total Users
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DONATIONS -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🍱
+            </div>
+
+            <div>
+
+                <h3 id="totalDonations">
+                    0
+                </h3>
+
+                <p>
+                    Total Donations
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PICKUPS -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🚚
+            </div>
+
+            <div>
+
+                <h3 id="totalPickups">
+                    0
+                </h3>
+
+                <p>
+                    Pickup Requests
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETED -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <div>
+
+                <h3 id="completedDonations">
+                    0
+                </h3>
+
+                <p>
+                    Completed Donations
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         SECOND STATISTICS ROW
+    ====================================== -->
+
+    <section class="dashboard-stats">
+
+
+        <!-- MEALS -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🍽️
+            </div>
+
+            <div>
+
+                <h3 id="totalMeals">
+                    0
+                </h3>
+
+                <p>
+                    Meals Donated
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- NGO -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🏢
+            </div>
+
+            <div>
+
+                <h3 id="totalNGOs">
+                    0
+                </h3>
+
+                <p>
+                    NGOs
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- VOLUNTEERS -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🤝
+            </div>
+
+            <div>
+
+                <h3 id="totalVolunteers">
+                    0
+                </h3>
+
+                <p>
+                    Volunteers
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BENEFICIARIES -->
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                ❤️
+            </div>
+
+            <div>
+
+                <h3 id="totalBeneficiaries">
+                    0
+                </h3>
+
+                <p>
+                    Beneficiaries Reached
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+<!-- =========================================
+     VERIFICATION & MODERATION
+     ========================================= -->
+
+<section class="dashboard-card" style="margin-bottom:25px;">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:18px;
+        flex-wrap:wrap;
+        gap:10px;
+    ">
+
+        <div>
+            <span style="
+                color:#176b45;
+                font-size:12px;
+                font-weight:700;
+                letter-spacing:1px;
+            ">
+                VERIFICATION & MODERATION
+            </span>
+
+            <h2 style="
+                margin:5px 0 0;
+                font-size:22px;
+            ">
+                NGO & Volunteer Verification
+            </h2>
+        </div>
+
+        <button
+            type="button"
+            onclick="loadAdminVerifications()"
+            style="
+                background:#176b45;
+                color:white;
+                border:none;
+                padding:10px 16px;
+                border-radius:8px;
+                cursor:pointer;
+                font-weight:600;
+            "
+        >
+            ↻ Refresh
+        </button>
+
+    </div>
+
+    <div id="adminVerificationList">
+
+        <div style="
+            padding:20px;
+            text-align:center;
+            color:#777;
+        ">
+            Loading verification requests...
+        </div>
+
+    </div>
+
+</section>
+    <!-- =====================================
+         SYSTEM OVERVIEW
+    ====================================== -->
+
+    <section class="dashboard-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span>
+                    SYSTEM OVERVIEW
+                </span>
+
+                <h2>
+                    FoodShare Activity
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-activity-grid">
+
+
+            <div class="activity-box">
+
+                <div class="icon">
+                    👥
+                </div>
+
+                <h3 id="activityUsers">
+                    0
+                </h3>
+
+                <p>
+                    Registered Users
+                </p>
+
+            </div>
+
+
+            <div class="activity-box">
+
+                <div class="icon">
+                    🍱
+                </div>
+
+                <h3 id="activityDonations">
+                    0
+                </h3>
+
+                <p>
+                    Food Donations
+                </p>
+
+            </div>
+
+
+            <div class="activity-box">
+
+                <div class="icon">
+                    🚚
+                </div>
+
+                <h3 id="activityPickups">
+                    0
+                </h3>
+
+                <p>
+                    Pickup Requests
+                </p>
+
+            </div>
+
+
+            <div class="activity-box">
+
+                <div class="icon">
+                    ❤️
+                </div>
+
+                <h3 id="activityBeneficiaries">
+                    0
+                </h3>
+
+                <p>
+                    Beneficiaries
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         USER MANAGEMENT
+    ====================================== -->
+
+    <section class="dashboard-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span>
+                    USER MANAGEMENT
+                </span>
+
+                <h2>
+                    Registered Users
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-search">
+
+            <input
+                type="text"
+                id="adminUserSearch"
+                placeholder="Search users by name or email..."
+            >
+
+            <select id="adminRoleFilter">
+
+                <option value="">
+                    All Roles
+                </option>
+
+                <option value="donor">
+                    Donors
+                </option>
+
+                <option value="ngo">
+                    NGOs
+                </option>
+
+                <option value="volunteer">
+                    Volunteers
+                </option>
+
+                <option value="admin">
+                    Admins
+                </option>
+
+            </select>
+            
+            <select id="adminAccountStatusFilter">
+
+    <option value="">
+        All Accounts
+    </option>
+
+    <option value="active">
+        🟢 Active
+    </option>
+
+    <option value="inactive">
+        🔴 Inactive
+    </option>
+
+</select>
+
+        </div>
+
+
+        <div
+            id="adminUserList"
+            class="admin-user-list"
+        >
+
+            <div class="empty-state">
+
+                <div>
+                    👥
+                </div>
+
+                <h3>
+                    Loading users...
+                </h3>
+
+                <p>
+                    Registered users will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         RECENT DONATIONS
+    ====================================== -->
+
+    <section class="dashboard-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span>
+                    DONATION MANAGEMENT
+                </span>
+
+                <h2>
+                    Recent Donations
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="adminDonationList"
+            class="donation-list"
+        >
+
+            <div class="empty-state">
+
+                <div>
+                    🍱
+                </div>
+
+                <h3>
+                    Loading donations...
+                </h3>
+
+                <p>
+                    Recent food donations will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PICKUP REQUESTS
+    ====================================== -->
+
+    <section class="dashboard-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span>
+                    PICKUP MANAGEMENT
+                </span>
+
+                <h2>
+                    Pickup Requests
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="adminPickupList"
+            class="donation-list"
+        >
+
+            <div class="empty-state">
+
+                <div>
+                    🚚
+                </div>
+
+                <h3>
+                    Loading pickup requests...
+                </h3>
+
+                <p>
+                    NGO and volunteer pickup activities will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        🍲 FoodShare
+    </div>
+
+    <p>
+        Food Waste Donation & Distribution System
+    </p>
+
+    <p class="copyright">
+        © 2026 FoodShare | Community Engagement Project
+    </p>
+
+</footer>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="app.js"></script>
+
+
+<script>
+
+const ADMIN_API = "http://localhost:3000";
+
+
+/* =========================================
+   LOAD ADMIN STATISTICS
+========================================= */
+
+async function loadAdminStatistics() {
+
+    const statusBox =
+        document.getElementById("adminStatus");
+
+    try {
+
+        const response =
+            await fetch(
+                `${ADMIN_API}/api/admin/stats`
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message ||
+                "Unable to load admin statistics."
+            );
+
+        }
+
+
+        const stats = result.stats;
+
+
+        /* MAIN STATISTICS */
+
+        document.getElementById("totalUsers").textContent =
+            Number(stats.totalUsers || 0).toLocaleString();
+
+        document.getElementById("totalDonations").textContent =
+            Number(stats.totalDonations || 0).toLocaleString();
+
+        document.getElementById("totalPickups").textContent =
+            Number(stats.totalPickups || 0).toLocaleString();
+
+        document.getElementById("completedDonations").textContent =
+            Number(stats.completedDonations || 0).toLocaleString();
+
+        document.getElementById("totalMeals").textContent =
+            Number(stats.totalMeals || 0).toLocaleString();
+
+        document.getElementById("totalNGOs").textContent =
+            Number(stats.totalNGOs || 0).toLocaleString();
+
+        document.getElementById("totalVolunteers").textContent =
+            Number(stats.totalVolunteers || 0).toLocaleString();
+
+        document.getElementById("totalBeneficiaries").textContent =
+            Number(stats.totalBeneficiaries || 0).toLocaleString();
+
+
+        /* ACTIVITY */
+
+        document.getElementById("activityUsers").textContent =
+            Number(stats.totalUsers || 0).toLocaleString();
+
+        document.getElementById("activityDonations").textContent =
+            Number(stats.totalDonations || 0).toLocaleString();
+
+        document.getElementById("activityPickups").textContent =
+            Number(stats.totalPickups || 0).toLocaleString();
+
+        document.getElementById("activityBeneficiaries").textContent =
+            Number(stats.totalBeneficiaries || 0).toLocaleString();
+
+
+        statusBox.className =
+            "admin-status success";
+
+        statusBox.textContent =
+            "✓ Dashboard statistics updated successfully.";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Admin statistics error:",
+            error
+        );
+
+
+        statusBox.className =
+            "admin-status error";
+
+        statusBox.textContent =
+            "Unable to load live dashboard statistics.";
+
+    }
+
+}
+
+
+/* =========================================
+   REFRESH BUTTON
+========================================= */
+
+document
+    .getElementById("adminRefreshBtn")
+    .addEventListener(
+        "click",
+        loadAdminStatistics
+    );
+
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+loadAdminStatistics();
+
+
+/* =========================================
+   ADMIN LOGOUT
+========================================= */
+
+const logoutButton =
+    document.getElementById(
+        "adminLogoutBtn"
+    );
+
+
+if (logoutButton) {
+
+    logoutButton.addEventListener(
+        "click",
+        function() {
+
+            localStorage.removeItem(
+                "foodshareUser"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+    );
+
+}
+
+</script>
+
+<script>
+/* =========================================
+   ADMIN VERIFICATION & MODERATION
+   ========================================= */
+
+const MODERATION_API = "http://localhost:3000";
+
+
+async function loadAdminVerifications() {
+
+    const container =
+        document.getElementById("adminVerificationList");
+
+    if (!container) return;
+
+
+    container.innerHTML = `
+        <div style="
+            padding:20px;
+            text-align:center;
+            color:#777;
+        ">
+            Loading verification requests...
+        </div>
+    `;
+
+
+    try {
+
+        const response = await fetch(
+            `${MODERATION_API}/api/admin/verifications`
+        );
+
+        const result = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Unable to load verification requests."
+            );
+
+        }
+
+
+        const users = result.users || [];
+
+
+        const pendingUsers = users.filter(user => {
+
+            const status =
+                String(
+                    user.verification_status ||
+                    "pending"
+                ).toLowerCase();
+
+            return status === "pending";
+
+        });
+
+
+        if (pendingUsers.length === 0) {
+
+            container.innerHTML = `
+                <div style="
+                    padding:30px;
+                    text-align:center;
+                    background:#f8faf9;
+                    border-radius:10px;
+                    color:#666;
+                ">
+                    <div style="
+                        font-size:32px;
+                        margin-bottom:10px;
+                    ">
+                        ✓
+                    </div>
+
+                    <strong>
+                        No pending verification requests
+                    </strong>
+
+                    <p style="
+                        margin:6px 0 0;
+                        font-size:14px;
+                    ">
+                        All NGO and Volunteer accounts
+                        have been reviewed.
+                    </p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML =
+            pendingUsers.map(user => {
+
+                const role =
+                    String(user.role || "")
+                    .toUpperCase();
+
+
+                return `
+                    <div style="
+                        border:1px solid #e1e7e4;
+                        border-radius:12px;
+                        padding:18px;
+                        margin-bottom:14px;
+                        background:white;
+                        box-shadow:0 2px 8px rgba(0,0,0,0.04);
+                    ">
+
+                        <div style="
+                            display:flex;
+                            justify-content:space-between;
+                            gap:20px;
+                            flex-wrap:wrap;
+                            align-items:flex-start;
+                        ">
+
+                            <div style="
+                                flex:1;
+                                min-width:250px;
+                            ">
+
+                                <h3 style="
+                                    margin:0 0 8px;
+                                    color:#173b2b;
+                                ">
+                                    ${moderationEscapeHTML(
+                                        user.name || "Unknown User"
+                                    )}
+                                </h3>
+
+
+                                <div style="
+                                    font-size:14px;
+                                    line-height:1.8;
+                                    color:#555;
+                                ">
+
+                                    <div>
+                                        <strong>Role:</strong>
+                                        ${role}
+                                    </div>
+
+                                    <div>
+                                        <strong>Email:</strong>
+                                        ${moderationEscapeHTML(
+                                            user.email || "-"
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <strong>Phone:</strong>
+                                        ${moderationEscapeHTML(
+                                            user.phone || "-"
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <strong>Organization:</strong>
+                                        ${moderationEscapeHTML(
+                                            user.organization || "-"
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <strong>Address:</strong>
+                                        ${moderationEscapeHTML(
+                                            user.address || "-"
+                                        )}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div style="
+                                display:flex;
+                                gap:8px;
+                                flex-wrap:wrap;
+                            ">
+
+                                <button
+                                    type="button"
+                                    onclick="
+                                        updateAdminVerification(
+                                            ${user.id},
+                                            'verified'
+                                        )
+                                    "
+                                    style="
+                                        background:#176b45;
+                                        color:white;
+                                        border:none;
+                                        padding:10px 16px;
+                                        border-radius:8px;
+                                        cursor:pointer;
+                                        font-weight:600;
+                                    "
+                                >
+                                    ✓ Approve
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    onclick="
+                                        updateAdminVerification(
+                                            ${user.id},
+                                            'rejected'
+                                        )
+                                    "
+                                    style="
+                                        background:#b42318;
+                                        color:white;
+                                        border:none;
+                                        padding:10px 16px;
+                                        border-radius:8px;
+                                        cursor:pointer;
+                                        font-weight:600;
+                                    "
+                                >
+                                    ✕ Reject
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+
+
+    } catch (error) {
+
+        console.error(
+            "Verification loading error:",
+            error
+        );
+
+
+        container.innerHTML = `
+            <div style="
+                padding:20px;
+                background:#fff4f4;
+                color:#b42318;
+                border-radius:10px;
+            ">
+                Unable to load verification requests.
+                Please make sure the FoodShare backend is running.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* UPDATE VERIFICATION STATUS */
+
+async function updateAdminVerification(
+    userId,
+    status
+) {
+
+    const action =
+        status === "verified"
+            ? "approve"
+            : "reject";
+
+
+    const confirmed =
+        confirm(
+            `Are you sure you want to ${action} this account?`
+        );
+
+
+    if (!confirmed) return;
+
+
+    try {
+
+        const response = await fetch(
+            `${MODERATION_API}/api/admin/verify-user`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    userId: userId,
+
+                    status: status
+
+                })
+
+            }
+        );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Unable to update verification."
+            );
+
+        }
+
+
+        alert(
+            result.message ||
+            "Verification status updated successfully."
+        );
+
+
+        await loadAdminVerifications();
+
+
+        /* Refresh admin user list if available */
+
+        if (
+            typeof loadAdminUsers ===
+            "function"
+        ) {
+
+            loadAdminUsers();
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Verification update error:",
+            error
+        );
+
+
+        alert(
+            error.message ||
+            "Unable to update verification status."
+        );
+
+    }
+
+}
+
+
+/* SAFE TEXT DISPLAY */
+
+function moderationEscapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* LOAD VERIFICATION REQUESTS */
+
+loadAdminVerifications();
+
+</script>
+</body>
+
+</html>

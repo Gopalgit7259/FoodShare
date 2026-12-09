@@ -1,0 +1,4513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodShare | Share Food • Spread Hope</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =========================================================
+           FOODSHARE PROFESSIONAL HOMEPAGE
+        ========================================================= */
+
+        :root {
+            --green: #176b45;
+            --green-dark: #0d4d32;
+            --green-light: #eaf7ef;
+            --green-soft: #dff2e5;
+            --cream: #fffaf0;
+            --orange: #f4a340;
+            --pink: #ef6d79;
+            --dark: #173b2b;
+            --text: #46524c;
+            --white: #ffffff;
+            --shadow: rgba(23, 107, 69, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: var(--text);
+            background: #fffdf8;
+
+            overflow-x: hidden;
+
+            cursor: none;
+        }
+
+        a,
+        button {
+            cursor: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================================
+           CUSTOM CURSOR
+        ========================================================= */
+
+        .cursor-dot {
+            position: fixed;
+
+            width: 9px;
+            height: 9px;
+
+            background: #176b45;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 99999;
+
+            transform: translate(-50%, -50%);
+
+            box-shadow:
+                0 0 15px rgba(23,107,69,.6);
+
+            transition:
+                width .2s ease,
+                height .2s ease;
+        }
+
+
+        .cursor-ring {
+            position: fixed;
+
+            width: 34px;
+            height: 34px;
+
+            border: 2px solid rgba(23,107,69,.45);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 99998;
+
+            transform: translate(-50%, -50%);
+
+            transition:
+                width .25s ease,
+                height .25s ease,
+                border .25s ease;
+        }
+
+
+        .cursor-glow {
+            position: fixed;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(93,190,116,.12),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            z-index: 0;
+
+            transform: translate(-50%, -50%);
+        }
+
+
+        /* =========================================================
+           SCROLL PROGRESS
+        ========================================================= */
+
+        .scroll-progress {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            height: 4px;
+            width: 0%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #176b45,
+                    #72c85c,
+                    #f4a340
+                );
+
+            z-index: 10000;
+
+            box-shadow:
+                0 0 12px rgba(23,107,69,.5);
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .modern-navbar {
+
+            position: fixed;
+
+            top: 15px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            width:
+                min(94%, 1250px);
+
+            height: 76px;
+
+            padding: 0 24px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background:
+                rgba(255,255,255,.90);
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            border:
+                1px solid rgba(255,255,255,.85);
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(23,107,69,.12);
+
+            z-index: 1000;
+
+            animation:
+                navDrop .9s cubic-bezier(.2,.8,.2,1);
+        }
+
+
+        @keyframes navDrop {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translate(-50%, -40px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translate(-50%, 0);
+            }
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .brand-icon {
+
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #eaf7ef,
+                    #d6efdc
+                );
+
+            border-radius: 16px;
+
+            font-size: 28px;
+
+            animation:
+                floatIcon 3s ease-in-out infinite;
+
+            box-shadow:
+                inset 0 0 15px
+                rgba(255,255,255,.7);
+        }
+
+
+        @keyframes floatIcon {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-5px)
+                    rotate(4deg);
+            }
+
+        }
+
+
+        .brand-text strong {
+
+            display: block;
+
+            color: var(--dark);
+
+            font-size: 28px;
+
+            line-height: 1;
+        }
+
+
+        .brand-text strong span {
+            color: #5ba44a;
+        }
+
+
+        .brand-text small {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: #718078;
+
+            font-size: 11px;
+
+            letter-spacing: .5px;
+        }
+
+
+        .modern-nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+        }
+
+
+        .modern-nav-links a {
+
+            padding:
+                11px 15px;
+
+            border-radius: 12px;
+
+            color: #3f4944;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+                background .25s ease,
+                color .25s ease,
+                transform .25s ease;
+        }
+
+
+        .modern-nav-links a:hover {
+
+            background:
+                var(--green-light);
+
+            color:
+                var(--green);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .nav-login {
+
+            margin-left: 8px;
+
+            background:
+                var(--green) !important;
+
+            color:
+                white !important;
+
+            padding:
+                13px 21px !important;
+
+            border-radius:
+                30px !important;
+
+            box-shadow:
+                0 8px 20px
+                rgba(23,107,69,.22);
+        }
+
+
+        .nav-login:hover {
+
+            background:
+                var(--green-dark) !important;
+
+            transform:
+                translateY(-2px)
+                scale(1.02) !important;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .modern-hero {
+
+            min-height: 850px;
+
+            position: relative;
+
+            padding:
+                155px 6% 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 85% 20%,
+                    #dff4e6 0,
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 10% 90%,
+                    #fff0cf 0,
+                    transparent 25%
+                ),
+
+                linear-gradient(
+                    120deg,
+                    #fffaf0 0%,
+                    #f4f9ed 55%,
+                    #e5f3e7 100%
+                );
+        }
+
+
+        /* =========================================================
+           ANIMATED BACKGROUND
+        ========================================================= */
+
+        .hero-grid {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(23,107,69,.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(23,107,69,.035) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                55px 55px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent
+                );
+
+            pointer-events: none;
+
+            animation:
+                gridMove 18s linear infinite;
+        }
+
+
+        @keyframes gridMove {
+
+            from {
+                background-position:
+                    0 0;
+            }
+
+            to {
+                background-position:
+                    55px 55px;
+            }
+
+        }
+
+
+        .hero-blob {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            filter:
+                blur(2px);
+
+            opacity: .45;
+
+            pointer-events: none;
+        }
+
+
+        .blob-one {
+
+            width: 260px;
+            height: 260px;
+
+            background:
+                #d8efd6;
+
+            top: 100px;
+            left: -100px;
+
+            animation:
+                blobMove 8s ease-in-out infinite;
+        }
+
+
+        .blob-two {
+
+            width: 180px;
+            height: 180px;
+
+            background:
+                #ffe0a9;
+
+            right: 25%;
+            bottom: 50px;
+
+            animation:
+                blobMove 7s ease-in-out infinite reverse;
+        }
+
+
+        .blob-three {
+
+            width: 100px;
+            height: 100px;
+
+            background:
+                #cce8ff;
+
+            right: 7%;
+            top: 35%;
+
+            opacity: .3;
+
+            animation:
+                blobMove 6s ease-in-out infinite;
+        }
+
+
+        @keyframes blobMove {
+
+            0%,100% {
+                transform:
+                    translate(0,0)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translate(20px,-25px)
+                    scale(1.08);
+            }
+
+        }
+
+
+        .hero-inner {
+
+            width:
+                min(1200px,100%);
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.05fr .95fr;
+
+            align-items:
+                center;
+
+            gap:
+                55px;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        /* =========================================================
+           HERO TEXT
+        ========================================================= */
+
+        .hero-kicker {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            padding:
+                9px 15px;
+
+            border-radius:
+                30px;
+
+            background:
+                white;
+
+            color:
+                var(--green);
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(23,107,69,.08);
+
+            animation:
+                fadeUp .8s ease both;
+        }
+
+
+        .hero-kicker::before {
+
+            content:
+                "●";
+
+            color:
+                #6aaa4e;
+
+            animation:
+                pulse 1.7s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0%,100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .35;
+                transform: scale(.8);
+            }
+
+        }
+
+
+        .hero-title {
+
+            margin:
+                22px 0 18px;
+
+            color:
+                var(--dark);
+
+            font-size:
+                clamp(48px,6vw,82px);
+
+            line-height:
+                .98;
+
+            letter-spacing:
+                -3px;
+
+            animation:
+                fadeUp .9s .1s ease both;
+        }
+
+
+        .hero-title span {
+
+            color:
+                #55a548;
+
+            position:
+                relative;
+
+            display:
+                inline-block;
+
+            animation:
+                greenGlow 3s ease-in-out infinite;
+        }
+
+
+        @keyframes greenGlow {
+
+            0%,100% {
+                text-shadow:
+                    0 0 0 transparent;
+            }
+
+            50% {
+                text-shadow:
+                    0 8px 30px
+                    rgba(85,164,72,.18);
+            }
+
+        }
+
+
+        .hero-title span::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            left:
+                0;
+
+            bottom:
+                -7px;
+
+            width:
+                90%;
+
+            height:
+                9px;
+
+            background:
+                #f3c55c;
+
+            border-radius:
+                50%;
+
+            transform:
+                rotate(-2deg);
+
+            opacity:
+                .8;
+
+            animation:
+                underlineMove 3s ease-in-out infinite;
+        }
+
+
+        @keyframes underlineMove {
+
+            0%,100% {
+                width: 70%;
+            }
+
+            50% {
+                width: 95%;
+            }
+
+        }
+
+
+        .hero-description {
+
+            max-width:
+                620px;
+
+            font-size:
+                18px;
+
+            line-height:
+                1.75;
+
+            color:
+                #5d6862;
+
+            animation:
+                fadeUp .9s .2s ease both;
+        }
+
+
+        .hero-actions {
+
+            display:
+                flex;
+
+            gap:
+                14px;
+
+            flex-wrap:
+                wrap;
+
+            margin-top:
+                30px;
+
+            animation:
+                fadeUp .9s .3s ease both;
+        }
+
+
+        .hero-primary,
+        .hero-secondary {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                10px;
+
+            min-width:
+                175px;
+
+            padding:
+                15px 24px;
+
+            border-radius:
+                35px;
+
+            font-weight:
+                800;
+
+            font-size:
+                15px;
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+
+        .hero-primary {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            box-shadow:
+                0 12px 30px
+                rgba(23,107,69,.25);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .hero-primary::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            top:
+                0;
+
+            left:
+                -100%;
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,.3),
+                    transparent
+                );
+
+            animation:
+                buttonShine 3s infinite;
+        }
+
+
+        @keyframes buttonShine {
+
+            0% {
+                left: -100%;
+            }
+
+            45%,100% {
+                left: 100%;
+            }
+
+        }
+
+
+        .hero-secondary {
+
+            background:
+                rgba(255,255,255,.75);
+
+            color:
+                var(--green);
+
+            border:
+                2px solid #b9d8c2;
+        }
+
+
+        .hero-primary:hover,
+        .hero-secondary:hover {
+
+            transform:
+                translateY(-5px);
+        }
+
+
+        .hero-primary:hover {
+
+            box-shadow:
+                0 18px 35px
+                rgba(23,107,69,.3);
+        }
+
+
+        .hero-tagline {
+
+            margin-top:
+                28px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            color:
+                #68756e;
+
+            font-size:
+                13px;
+
+            font-weight:
+                600;
+
+            animation:
+                fadeUp .9s .4s ease both;
+        }
+
+
+        .hero-tagline span {
+
+            color:
+                #e58b4a;
+        }
+
+
+        /* =========================================================
+           HERO VISUAL
+        ========================================================= */
+
+        .hero-visual {
+
+            position:
+                relative;
+
+            min-height:
+                560px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            animation:
+                fadeRight 1s .2s ease both;
+        }
+
+
+        .hero-circle {
+
+            width:
+                min(510px,90vw);
+
+            height:
+                min(510px,90vw);
+
+            border-radius:
+                50%;
+
+            background:
+                radial-gradient(
+                    circle at 45% 35%,
+                    #ffffff 0,
+                    #e7f4e6 48%,
+                    #cce8d1 100%
+                );
+
+            box-shadow:
+                inset 0 0 50px
+                rgba(255,255,255,.9),
+
+                0 30px 80px
+                rgba(23,107,69,.15);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            position:
+                relative;
+
+            animation:
+                circlePulse 5s ease-in-out infinite;
+        }
+
+
+        @keyframes circlePulse {
+
+            0%,100% {
+                transform:
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    scale(1.025);
+            }
+
+        }
+
+
+        .hero-circle::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                20px;
+
+            border:
+                1px dashed
+                rgba(23,107,69,.15);
+
+            border-radius:
+                50%;
+
+            animation:
+                rotateCircle 25s linear infinite;
+        }
+
+
+        @keyframes rotateCircle {
+
+            from {
+                transform:
+                    rotate(0deg);
+            }
+
+            to {
+                transform:
+                    rotate(360deg);
+            }
+
+        }
+
+
+        .food-bowl {
+
+            font-size:
+                190px;
+
+            filter:
+                drop-shadow(
+                    0 25px 25px
+                    rgba(23,59,43,.18)
+                );
+
+            animation:
+                foodFloat 4s ease-in-out infinite;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        @keyframes foodFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(-2deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-18px)
+                    rotate(2deg);
+            }
+
+        }
+
+
+        /* =========================================================
+           FLOATING FOOD
+        ========================================================= */
+
+        .floating-food {
+
+            position:
+                absolute;
+
+            width:
+                62px;
+
+            height:
+                62px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                white;
+
+            border-radius:
+                50%;
+
+            font-size:
+                28px;
+
+            box-shadow:
+                0 12px 30px
+                rgba(23,59,43,.13);
+
+            animation:
+                floatSmall 3s ease-in-out infinite;
+
+            z-index:
+                4;
+
+            transition:
+                transform .3s ease;
+        }
+
+
+        .floating-food:hover {
+
+            transform:
+                scale(1.2)
+                rotate(15deg);
+        }
+
+
+        .floating-food.one {
+
+            top:
+                55px;
+
+            left:
+                5%;
+        }
+
+
+        .floating-food.two {
+
+            top:
+                25%;
+
+            right:
+                3%;
+
+            animation-delay:
+                .8s;
+        }
+
+
+        .floating-food.three {
+
+            bottom:
+                65px;
+
+            left:
+                12%;
+
+            animation-delay:
+                1.4s;
+        }
+
+
+        .floating-food.four {
+
+            bottom:
+                15%;
+
+            right:
+                7%;
+
+            animation-delay:
+                2s;
+        }
+
+
+        @keyframes floatSmall {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-13px)
+                    rotate(7deg);
+            }
+
+        }
+
+
+        /* =========================================================
+           HERO MESSAGE CARD
+           MOVED TO TOP RIGHT SO IT DOES NOT COVER LOGO/BOWL
+        ========================================================= */
+
+        .hero-message {
+
+            position:
+                absolute;
+
+            right:
+                -20px;
+
+            top:
+                35px;
+
+            width:
+                270px;
+
+            padding:
+                18px;
+
+            background:
+                rgba(255,255,255,.96);
+
+            backdrop-filter:
+                blur(15px);
+
+            border:
+                1px solid
+                rgba(255,255,255,.9);
+
+            border-radius:
+                22px;
+
+            box-shadow:
+                0 20px 55px
+                rgba(23,59,43,.16);
+
+            z-index:
+                10;
+
+            animation:
+                messageFloat 4s ease-in-out infinite;
+        }
+
+
+        @keyframes messageFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-9px)
+                    rotate(.5deg);
+            }
+
+        }
+
+
+        .message-top {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .message-avatar {
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #e5f3dc;
+
+            font-size:
+                23px;
+
+            animation:
+                botBounce 2s ease-in-out infinite;
+        }
+
+
+        @keyframes botBounce {
+
+            0%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-4px);
+            }
+
+        }
+
+
+        .message-top strong {
+
+            color:
+                var(--dark);
+        }
+
+
+        .message-status {
+
+            font-size:
+                10px;
+
+            color:
+                #5ba44a;
+
+            margin-top:
+                3px;
+        }
+
+
+        .hero-message h3 {
+
+            margin:
+                8px 0;
+
+            color:
+                var(--dark);
+
+            font-size:
+                17px;
+        }
+
+
+        .hero-message p {
+
+            margin:
+                0;
+
+            font-size:
+                13px;
+
+            line-height:
+                1.55;
+
+            color:
+                #68736e;
+        }
+
+
+        .message-button {
+
+            display:
+                block;
+
+            margin-top:
+                14px;
+
+            padding:
+                11px 16px;
+
+            text-align:
+                center;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            border-radius:
+                25px;
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+
+        .message-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(23,107,69,.25);
+        }
+
+
+        /* =========================================================
+           AI CHAT BOT
+        ========================================================= */
+
+        .ai-chat-button {
+
+            position:
+                fixed;
+
+            right:
+                28px;
+
+            bottom:
+                28px;
+
+            width:
+                66px;
+
+            height:
+                66px;
+
+            border:
+                none;
+
+            border-radius:
+                50%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #176b45,
+                    #55a548
+                );
+
+            color:
+                white;
+
+            font-size:
+                29px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            box-shadow:
+                0 15px 35px
+                rgba(23,107,69,.3);
+
+            z-index:
+                9990;
+
+            animation:
+                aiFloat 3s ease-in-out infinite;
+
+            transition:
+                transform .25s ease;
+        }
+
+
+        .ai-chat-button:hover {
+
+            transform:
+                scale(1.1);
+        }
+
+
+        .ai-chat-button::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                -7px;
+
+            border:
+                2px solid
+                rgba(85,164,72,.35);
+
+            border-radius:
+                50%;
+
+            animation:
+                aiRing 2s infinite;
+        }
+
+
+        @keyframes aiRing {
+
+            0% {
+                transform:
+                    scale(.9);
+
+                opacity:
+                    1;
+            }
+
+            100% {
+                transform:
+                    scale(1.35);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        @keyframes aiFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-8px);
+            }
+        }
+
+
+        .ai-notification {
+
+            position:
+                absolute;
+
+            right:
+                -1px;
+
+            top:
+                -1px;
+
+            width:
+                19px;
+
+            height:
+                19px;
+
+            background:
+                #ef6d79;
+
+            color:
+                white;
+
+            border:
+                2px solid white;
+
+            border-radius:
+                50%;
+
+            font-size:
+                10px;
+
+            font-weight:
+                900;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .ai-chat-window {
+
+            position:
+                fixed;
+
+            right:
+                28px;
+
+            bottom:
+                108px;
+
+            width:
+                350px;
+
+            background:
+                rgba(255,255,255,.97);
+
+            backdrop-filter:
+                blur(20px);
+
+            border:
+                1px solid
+                #e2eee5;
+
+            border-radius:
+                24px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(23,59,43,.2);
+
+            overflow:
+                hidden;
+
+            z-index:
+                9989;
+
+            display:
+                none;
+
+            animation:
+                chatOpen .35s cubic-bezier(.2,.8,.2,1);
+        }
+
+
+        .ai-chat-window.active {
+
+            display:
+                block;
+        }
+
+
+        @keyframes chatOpen {
+
+            from {
+                opacity:
+                    0;
+
+                transform:
+                    translateY(20px)
+                    scale(.95);
+            }
+
+            to {
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        .ai-chat-header {
+
+            padding:
+                16px 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #176b45,
+                    #55a548
+                );
+
+            color:
+                white;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+        }
+
+
+        .ai-chat-header-left {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+        }
+
+
+        .ai-avatar {
+
+            width:
+                40px;
+
+            height:
+                40px;
+
+            border-radius:
+                13px;
+
+            background:
+                rgba(255,255,255,.18);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-size:
+                22px;
+        }
+
+
+        .ai-chat-header strong {
+
+            display:
+                block;
+
+            font-size:
+                15px;
+        }
+
+
+        .ai-chat-header small {
+
+            opacity:
+                .85;
+
+            font-size:
+                11px;
+        }
+
+
+        .ai-close {
+
+            border:
+                none;
+
+            background:
+                rgba(255,255,255,.15);
+
+            color:
+                white;
+
+            width:
+                30px;
+
+            height:
+                30px;
+
+            border-radius:
+                50%;
+
+            font-size:
+                17px;
+        }
+
+
+        .ai-chat-body {
+
+            height:
+                260px;
+
+            padding:
+                16px;
+
+            overflow-y:
+                auto;
+
+            background:
+                #f8fcf8;
+        }
+
+
+        .ai-message {
+
+            max-width:
+                82%;
+
+            padding:
+                10px 13px;
+
+            border-radius:
+                15px;
+
+            margin-bottom:
+                10px;
+
+            font-size:
+                13px;
+
+            line-height:
+                1.5;
+        }
+
+
+        .ai-message.bot {
+
+            background:
+                white;
+
+            color:
+                #526159;
+
+            border:
+                1px solid
+                #e2eee5;
+
+            border-bottom-left-radius:
+                5px;
+        }
+
+
+        .ai-message.user {
+
+            margin-left:
+                auto;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            border-bottom-right-radius:
+                5px;
+        }
+
+
+        .ai-chat-input {
+
+            display:
+                flex;
+
+            gap:
+                7px;
+
+            padding:
+                12px;
+
+            border-top:
+                1px solid
+                #e2eee5;
+
+            background:
+                white;
+        }
+
+
+        .ai-chat-input input {
+
+            flex:
+                1;
+
+            border:
+                1px solid
+                #dbe9df;
+
+            border-radius:
+                20px;
+
+            padding:
+                10px 13px;
+
+            outline:
+                none;
+
+            font-size:
+                12px;
+        }
+
+
+        .ai-chat-input input:focus {
+
+            border-color:
+                #76b889;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(23,107,69,.07);
+        }
+
+
+        .ai-send {
+
+            width:
+                40px;
+
+            border:
+                none;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            font-size:
+                16px;
+        }
+
+
+        /* =========================================================
+           IMPACT
+        ========================================================= */
+
+        .modern-impact {
+
+            position:
+                relative;
+
+            padding:
+                90px 6%;
+
+            background:
+                white;
+        }
+
+
+        .section-heading-modern {
+
+            max-width:
+                750px;
+
+            margin:
+                0 auto 45px;
+
+            text-align:
+                center;
+        }
+
+
+        .section-heading-modern span {
+
+            color:
+                var(--green);
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                2px;
+        }
+
+
+        .section-heading-modern h2 {
+
+            margin:
+                12px 0;
+
+            color:
+                var(--dark);
+
+            font-size:
+                clamp(32px,4vw,50px);
+
+            letter-spacing:
+                -1.5px;
+        }
+
+
+        .section-heading-modern p {
+
+            color:
+                #6b766f;
+
+            line-height:
+                1.7;
+        }
+
+
+        .modern-stats {
+
+            width:
+                min(1150px,100%);
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap:
+                18px;
+        }
+
+
+        .modern-stat {
+
+            position:
+                relative;
+
+            padding:
+                30px 22px;
+
+            text-align:
+                center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #f4faf4
+                );
+
+            border:
+                1px solid
+                #e2eee5;
+
+            border-radius:
+                22px;
+
+            overflow:
+                hidden;
+
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease;
+        }
+
+
+        .modern-stat::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                90px;
+
+            height:
+                90px;
+
+            top:
+                -40px;
+
+            right:
+                -30px;
+
+            border-radius:
+                50%;
+
+            background:
+                #dff1df;
+
+            transition:
+                transform .4s ease;
+        }
+
+
+        .modern-stat:hover::before {
+
+            transform:
+                scale(1.5);
+        }
+
+
+        .modern-stat:hover {
+
+            transform:
+                translateY(-10px)
+                scale(1.02);
+
+            box-shadow:
+                0 20px 40px
+                rgba(23,107,69,.1);
+        }
+
+
+        .modern-stat-icon {
+
+            font-size:
+                32px;
+
+            position:
+                relative;
+
+            animation:
+                iconBounce 3s ease-in-out infinite;
+        }
+
+
+        .modern-stat:nth-child(2)
+        .modern-stat-icon {
+            animation-delay:
+                .5s;
+        }
+
+
+        .modern-stat:nth-child(3)
+        .modern-stat-icon {
+            animation-delay:
+                1s;
+        }
+
+
+        .modern-stat:nth-child(4)
+        .modern-stat-icon {
+            animation-delay:
+                1.5s;
+        }
+
+
+        @keyframes iconBounce {
+
+            0%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-6px);
+            }
+        }
+
+
+        .modern-stat h3 {
+
+            margin:
+                12px 0 5px;
+
+            color:
+                var(--green);
+
+            font-size:
+                38px;
+        }
+
+
+        .modern-stat p {
+
+            margin:
+                0;
+
+            color:
+                #68736e;
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+        }
+
+
+        /* =========================================================
+           HOW IT WORKS
+        ========================================================= */
+
+        .modern-how {
+
+            padding:
+                100px 6%;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f5fbf5,
+                    #ffffff
+                );
+        }
+
+
+        .modern-steps {
+
+            width:
+                min(1150px,100%);
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap:
+                18px;
+        }
+
+
+        .modern-step {
+
+            padding:
+                28px;
+
+            background:
+                white;
+
+            border-radius:
+                22px;
+
+            border:
+                1px solid
+                #e2eee5;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+        }
+
+
+        .modern-step::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                100px;
+
+            height:
+                100px;
+
+            right:
+                -50px;
+
+            bottom:
+                -50px;
+
+            border-radius:
+                50%;
+
+            background:
+                #edf8ee;
+
+            transition:
+                transform .4s ease;
+        }
+
+
+        .modern-step:hover::after {
+
+            transform:
+                scale(1.5);
+        }
+
+
+        .modern-step:hover {
+
+            transform:
+                translateY(-9px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(23,107,69,.09);
+        }
+
+
+        .step-number-modern {
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                15px;
+
+            background:
+                var(--green-light);
+
+            color:
+                var(--green);
+
+            font-weight:
+                900;
+
+            margin-bottom:
+                20px;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            transition:
+                transform .3s ease;
+        }
+
+
+        .modern-step:hover
+        .step-number-modern {
+
+            transform:
+                rotate(8deg)
+                scale(1.1);
+        }
+
+
+        .modern-step h3 {
+
+            color:
+                var(--dark);
+
+            margin-bottom:
+                10px;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        .modern-step p {
+
+            color:
+                #6c7771;
+
+            line-height:
+                1.65;
+
+            font-size:
+                14px;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+
+        .modern-about {
+
+            padding:
+                100px 6%;
+
+            background:
+                #fffaf0;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .modern-about::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                350px;
+
+            height:
+                350px;
+
+            border-radius:
+                50%;
+
+            background:
+                #e7f3df;
+
+            right:
+                -150px;
+
+            top:
+                -100px;
+
+            opacity:
+                .5;
+
+            animation:
+                blobMove 8s infinite;
+        }
+
+
+        .about-modern-inner {
+
+            width:
+                min(1100px,100%);
+
+            margin:
+                auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.2fr .8fr;
+
+            gap:
+                50px;
+
+            align-items:
+                center;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        .about-modern-inner h2 {
+
+            color:
+                var(--dark);
+
+            font-size:
+                clamp(34px,4vw,54px);
+
+            line-height:
+                1.05;
+        }
+
+
+        .about-modern-inner p {
+
+            color:
+                #65716a;
+
+            line-height:
+                1.75;
+        }
+
+
+        .mission-card {
+
+            padding:
+                35px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #176b45,
+                    #0d4d32
+                );
+
+            color:
+                white;
+
+            border-radius:
+                28px;
+
+            box-shadow:
+                0 25px 50px
+                rgba(23,107,69,.2);
+
+            transform:
+                rotate(2deg);
+
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+
+        .mission-card:hover {
+
+            transform:
+                rotate(0deg)
+                translateY(-8px);
+
+            box-shadow:
+                0 30px 60px
+                rgba(23,107,69,.28);
+        }
+
+
+        .mission-card h3 {
+
+            font-size:
+                28px;
+        }
+
+
+        .mission-card p {
+
+            color:
+                rgba(255,255,255,.85);
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .modern-footer {
+
+            padding:
+                45px 6%;
+
+            background:
+                #123b2b;
+
+            color:
+                white;
+
+            text-align:
+                center;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .modern-footer::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                250px;
+
+            height:
+                250px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            border-radius:
+                50%;
+
+            left:
+                -100px;
+
+            top:
+                -120px;
+
+            animation:
+                rotateCircle 20s linear infinite;
+        }
+
+
+        .modern-footer .footer-brand {
+
+            font-size:
+                27px;
+
+            font-weight:
+                800;
+        }
+
+
+        .modern-footer p {
+
+            color:
+                #bdd0c4;
+
+            margin:
+                8px 0;
+        }
+
+
+        /* =========================================================
+           GENERAL ANIMATIONS
+        ========================================================= */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes fadeRight {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateX(40px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateX(0);
+            }
+        }
+
+
+        .reveal {
+
+            opacity:
+                0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+
+        .reveal.show {
+
+            opacity:
+                1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =========================================================
+           TYPING DOTS
+        ========================================================= */
+
+        .typing-dots {
+
+            display:
+                flex;
+
+            gap:
+                4px;
+        }
+
+
+        .typing-dots span {
+
+            width:
+                5px;
+
+            height:
+                5px;
+
+            border-radius:
+                50%;
+
+            background:
+                #8ca096;
+
+            animation:
+                typing 1s infinite;
+        }
+
+
+        .typing-dots span:nth-child(2) {
+            animation-delay:
+                .15s;
+        }
+
+
+        .typing-dots span:nth-child(3) {
+            animation-delay:
+                .3s;
+        }
+
+
+        @keyframes typing {
+
+            0%,60%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            30% {
+                transform:
+                    translateY(-4px);
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 950px) {
+
+            body {
+                cursor:
+                    auto;
+            }
+
+            .cursor-dot,
+            .cursor-ring,
+            .cursor-glow {
+                display:
+                    none;
+            }
+
+            .modern-nav-links a:not(.nav-login) {
+                display:
+                    none;
+            }
+
+            .modern-hero {
+                padding-top:
+                    130px;
+            }
+
+            .hero-inner {
+
+                grid-template-columns:
+                    1fr;
+
+                text-align:
+                    center;
+            }
+
+            .hero-description {
+
+                margin-left:
+                    auto;
+
+                margin-right:
+                    auto;
+            }
+
+            .hero-actions,
+            .hero-tagline {
+
+                justify-content:
+                    center;
+            }
+
+            .hero-visual {
+
+                min-height:
+                    570px;
+            }
+
+            .modern-stats,
+            .modern-steps {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .about-modern-inner {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .hero-message {
+
+                right:
+                    2%;
+
+                top:
+                    15px;
+            }
+
+            .ai-chat-window {
+
+                right:
+                    20px;
+
+                bottom:
+                    100px;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .modern-navbar {
+
+                height:
+                    65px;
+
+                padding:
+                    0 13px;
+            }
+
+
+            .brand-icon {
+
+                width:
+                    40px;
+
+                height:
+                    40px;
+
+                font-size:
+                    22px;
+            }
+
+
+            .brand-text strong {
+
+                font-size:
+                    21px;
+            }
+
+
+            .brand-text small {
+
+                display:
+                    none;
+            }
+
+
+            .nav-login {
+
+                padding:
+                    10px 14px !important;
+
+                font-size:
+                    12px !important;
+            }
+
+
+            .modern-hero {
+
+                min-height:
+                    auto;
+
+                padding:
+                    120px 20px 65px;
+            }
+
+
+            .hero-title {
+
+                font-size:
+                    47px;
+
+                letter-spacing:
+                    -2px;
+            }
+
+
+            .hero-description {
+
+                font-size:
+                    16px;
+            }
+
+
+            .hero-visual {
+
+                min-height:
+                    470px;
+            }
+
+
+            .hero-circle {
+
+                width:
+                    350px;
+
+                height:
+                    350px;
+            }
+
+
+            .food-bowl {
+
+                font-size:
+                    125px;
+            }
+
+
+            .hero-message {
+
+                right:
+                    0;
+
+                top:
+                    0;
+
+                width:
+                    225px;
+
+                padding:
+                    14px;
+            }
+
+
+            .hero-message h3 {
+
+                font-size:
+                    15px;
+            }
+
+
+            .hero-message p {
+
+                font-size:
+                    12px;
+            }
+
+
+            .floating-food {
+
+                width:
+                    48px;
+
+                height:
+                    48px;
+
+                font-size:
+                    22px;
+            }
+
+
+            .modern-stats,
+            .modern-steps {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .modern-impact,
+            .modern-how,
+            .modern-about {
+
+                padding:
+                    70px 20px;
+            }
+
+
+            .ai-chat-button {
+
+                width:
+                    58px;
+
+                height:
+                    58px;
+
+                right:
+                    18px;
+
+                bottom:
+                    18px;
+            }
+
+
+            .ai-chat-window {
+
+                width:
+                    calc(100% - 30px);
+
+                right:
+                    15px;
+
+                bottom:
+                    88px;
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation-duration:
+                    .01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                scroll-behavior:
+                    auto !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     CURSOR
+========================================================= -->
+
+<div class="cursor-dot"></div>
+
+<div class="cursor-ring"></div>
+
+<div class="cursor-glow"></div>
+
+<div class="scroll-progress"></div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="modern-navbar">
+
+    <a href="#home" class="brand">
+
+        <div class="brand-icon">
+            🍲
+        </div>
+
+        <div class="brand-text">
+
+            <strong>
+                Food<span>Share</span>
+            </strong>
+
+            <small>
+                Share Food • Spread Hope • Reduce Waste
+            </small>
+
+        </div>
+
+    </a>
+
+
+    <nav class="modern-nav-links">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#how">
+            How It Works
+        </a>
+
+        <a href="#impact">
+            Impact
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+        <a
+            href="login.html"
+            class="nav-login"
+        >
+            Login / Sign Up
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    id="home"
+    class="modern-hero"
+>
+
+    <div class="hero-grid"></div>
+
+    <div class="hero-blob blob-one"></div>
+
+    <div class="hero-blob blob-two"></div>
+
+    <div class="hero-blob blob-three"></div>
+
+
+    <div class="hero-inner">
+
+
+        <!-- HERO TEXT -->
+
+        <div>
+
+            <div class="hero-kicker">
+
+                COMMUNITY FOOD DONATION PLATFORM
+
+            </div>
+
+
+            <h1 class="hero-title">
+
+                Your Extra Food Can Be
+
+                <span>
+                    Someone's Next Meal.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Give surplus food a second purpose.
+                FoodShare connects donors, NGOs and
+                volunteers so safe surplus food can reach
+                people who need it.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a
+                    href="register.html"
+                    class="hero-primary"
+                >
+
+                    🍱 Donate Food
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#how"
+                    class="hero-secondary"
+                >
+
+                    ♡ How It Works
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-tagline">
+
+                <span>
+                    ♥
+                </span>
+
+                Share Food
+
+                <span>
+                    •
+                </span>
+
+                Spread Hope
+
+                <span>
+                    •
+                </span>
+
+                Reduce Waste
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             HERO VISUAL
+        ====================================================== -->
+
+        <div class="hero-visual">
+
+
+            <div class="hero-circle">
+
+                <div class="food-bowl">
+                    🍱
+                </div>
+
+            </div>
+
+
+            <div class="floating-food one">
+                🥗
+            </div>
+
+
+            <div class="floating-food two">
+                🍎
+            </div>
+
+
+            <div class="floating-food three">
+                🥕
+            </div>
+
+
+            <div class="floating-food four">
+                🍚
+            </div>
+
+
+            <!-- =================================================
+                 SMALL HERO MESSAGE
+            ================================================= -->
+
+            <div class="hero-message">
+
+                <div class="message-top">
+
+                    <div class="message-avatar">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            FoodShare AI
+                        </strong>
+
+                        <div class="message-status">
+                            ● Online
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Every meal matters ❤️
+                </h3>
+
+
+                <p>
+                    Have extra food?
+                    Let's share it instead
+                    of wasting it.
+                </p>
+
+
+                <a
+                    href="register.html"
+                    class="message-button"
+                >
+                    🍲 Donate Food →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     IMPACT
+========================================================= -->
+
+<section
+    id="impact"
+    class="modern-impact"
+>
+
+    <div class="section-heading-modern reveal">
+
+        <span>
+            OUR COMMUNITY IMPACT
+        </span>
+
+        <h2>
+            Making Every Donation Count
+        </h2>
+
+        <p>
+            Real statistics from the FoodShare
+            community and completed donation activity.
+        </p>
+
+    </div>
+
+
+    <div class="modern-stats">
+
+
+        <div class="modern-stat reveal">
+
+            <div class="modern-stat-icon">
+                🍱
+            </div>
+
+            <h3 id="impactDonations">
+                0
+            </h3>
+
+            <p>
+                Total Donations
+            </p>
+
+        </div>
+
+
+        <div class="modern-stat reveal">
+
+            <div class="modern-stat-icon">
+                🍽️
+            </div>
+
+            <h3 id="impactMeals">
+                0
+            </h3>
+
+            <p>
+                Meals Donated
+            </p>
+
+        </div>
+
+
+        <div class="modern-stat reveal">
+
+            <div class="modern-stat-icon">
+                🚚
+            </div>
+
+            <h3 id="impactCompleted">
+                0
+            </h3>
+
+            <p>
+                Completed Pickups
+            </p>
+
+        </div>
+
+
+        <div class="modern-stat reveal">
+
+            <div class="modern-stat-icon">
+                ❤️
+            </div>
+
+            <h3 id="impactBeneficiaries">
+                0
+            </h3>
+
+            <p>
+                Beneficiaries Reached
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HOW IT WORKS
+========================================================= -->
+
+<section
+    id="how"
+    class="modern-how"
+>
+
+    <div class="section-heading-modern reveal">
+
+        <span>
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            From Donation to Distribution
+        </h2>
+
+        <p>
+            A simple and transparent journey
+            from surplus food to community support.
+        </p>
+
+    </div>
+
+
+    <div class="modern-steps">
+
+
+        <div class="modern-step reveal">
+
+            <div class="step-number-modern">
+                01
+            </div>
+
+            <h3>
+                🍱 Donate Food
+            </h3>
+
+            <p>
+                Donors create a food listing with
+                quantity, type, location and availability.
+            </p>
+
+        </div>
+
+
+        <div class="modern-step reveal">
+
+            <div class="step-number-modern">
+                02
+            </div>
+
+            <h3>
+                🏢 NGO Requests
+            </h3>
+
+            <p>
+                Verified NGOs browse available
+                donations and request suitable food.
+            </p>
+
+        </div>
+
+
+        <div class="modern-step reveal">
+
+            <div class="step-number-modern">
+                03
+            </div>
+
+            <h3>
+                🚚 Volunteer Pickup
+            </h3>
+
+            <p>
+                Verified volunteers accept pickup
+                tasks and collect the donation.
+            </p>
+
+        </div>
+
+
+        <div class="modern-step reveal">
+
+            <div class="step-number-modern">
+                04
+            </div>
+
+            <h3>
+                ❤️ Distribution
+            </h3>
+
+            <p>
+                NGOs distribute the food and record
+                the completed donation and impact.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section
+    id="about"
+    class="modern-about"
+>
+
+    <div class="about-modern-inner">
+
+
+        <div class="reveal">
+
+            <span class="hero-kicker">
+                ABOUT FOODSHARE
+            </span>
+
+
+            <h2>
+                Building a More
+                Connected Community
+            </h2>
+
+
+            <p>
+                FoodShare is a community-focused platform
+                designed to coordinate surplus food donations,
+                pickups and distribution.
+            </p>
+
+
+            <p>
+                Donors, NGOs and volunteers can work together
+                through one organized system with transparent
+                donation status tracking.
+            </p>
+
+        </div>
+
+
+        <div class="mission-card reveal">
+
+            <div style="font-size:45px;">
+                🌱
+            </div>
+
+            <h3>
+                Our Mission
+            </h3>
+
+            <p>
+                Reduce avoidable food waste and make
+                food donation easier, organized and measurable.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="modern-footer">
+
+    <div class="footer-brand">
+        🍲 FoodShare
+    </div>
+
+    <p>
+        Share Food • Spread Hope • Reduce Waste
+    </p>
+
+    <p>
+        Food Waste Donation & Distribution System
+    </p>
+
+    <p>
+        © 2026 FoodShare | Community Engagement Project
+    </p>
+
+</footer>
+
+
+<!-- =========================================================
+     AI CHAT BUTTON
+========================================================= -->
+
+<button
+    class="ai-chat-button"
+    id="aiChatButton"
+    onclick="toggleFoodShareAI()"
+    aria-label="Open FoodShare AI"
+>
+
+    🤖
+
+    <span class="ai-notification">
+        1
+    </span>
+
+</button>
+
+
+<!-- =========================================================
+     AI CHAT WINDOW
+========================================================= -->
+
+<div
+    class="ai-chat-window"
+    id="aiChatWindow"
+>
+
+
+    <div class="ai-chat-header">
+
+        <div class="ai-chat-header-left">
+
+            <div class="ai-avatar">
+                🤖
+            </div>
+
+            <div>
+
+                <strong>
+                    FoodShare AI
+                </strong>
+
+                <small>
+                    Online • Ready to help
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="ai-close"
+            onclick="toggleFoodShareAI()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="ai-chat-body"
+        id="aiChatBody"
+    >
+
+        <div class="ai-message bot">
+
+            👋 Hi! I'm <strong>FoodShare AI</strong>.
+
+            <br><br>
+
+            I can help you understand how FoodShare
+            works and how to donate surplus food.
+
+        </div>
+
+
+        <div class="ai-message bot">
+
+            You can ask me:
+
+            <br><br>
+
+            🍱 How can I donate food?<br>
+            🏢 How do NGOs request food?<br>
+            🚚 How does pickup work?<br>
+            ❤️ How does FoodShare help?
+            
+        </div>
+
+    </div>
+
+
+    <div class="ai-chat-input">
+
+        <input
+            type="text"
+            id="aiChatInput"
+            placeholder="Ask FoodShare AI..."
+            onkeydown="if(event.key === 'Enter') sendFoodShareMessage()"
+        >
+
+        <button
+            class="ai-send"
+            onclick="sendFoodShareMessage()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="app.js"></script>
+
+
+<!-- =========================================================
+     HOMEPAGE JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =====================================================
+           CUSTOM CURSOR
+        ===================================================== */
+
+        const cursorDot =
+            document.querySelector(".cursor-dot");
+
+        const cursorRing =
+            document.querySelector(".cursor-ring");
+
+        const cursorGlow =
+            document.querySelector(".cursor-glow");
+
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        let ringX = 0;
+        let ringY = 0;
+
+
+        document.addEventListener(
+            "mousemove",
+            function (event) {
+
+                mouseX =
+                    event.clientX;
+
+                mouseY =
+                    event.clientY;
+
+                if (cursorDot) {
+
+                    cursorDot.style.left =
+                        mouseX + "px";
+
+                    cursorDot.style.top =
+                        mouseY + "px";
+                }
+
+                if (cursorGlow) {
+
+                    cursorGlow.style.left =
+                        mouseX + "px";
+
+                    cursorGlow.style.top =
+                        mouseY + "px";
+                }
+
+            }
+        );
+
+
+        function animateCursor() {
+
+            ringX +=
+                (mouseX - ringX) * .16;
+
+            ringY +=
+                (mouseY - ringY) * .16;
+
+
+            if (cursorRing) {
+
+                cursorRing.style.left =
+                    ringX + "px";
+
+                cursorRing.style.top =
+                    ringY + "px";
+            }
+
+
+            requestAnimationFrame(
+                animateCursor
+            );
+        }
+
+
+        animateCursor();
+
+
+        /* =====================================================
+           CURSOR HOVER EFFECT
+        ===================================================== */
+
+        const hoverElements =
+            document.querySelectorAll(
+                "a, button, .modern-stat, .modern-step, .floating-food"
+            );
+
+
+        hoverElements.forEach(
+            function (element) {
+
+                element.addEventListener(
+                    "mouseenter",
+                    function () {
+
+                        if (!cursorRing)
+                            return;
+
+                        cursorRing.style.width =
+                            "50px";
+
+                        cursorRing.style.height =
+                            "50px";
+
+                        cursorRing.style.borderColor =
+                            "rgba(23,107,69,.7)";
+                    }
+                );
+
+
+                element.addEventListener(
+                    "mouseleave",
+                    function () {
+
+                        if (!cursorRing)
+                            return;
+
+                        cursorRing.style.width =
+                            "34px";
+
+                        cursorRing.style.height =
+                            "34px";
+
+                        cursorRing.style.borderColor =
+                            "rgba(23,107,69,.45)";
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           SCROLL PROGRESS
+        ===================================================== */
+
+        const progress =
+            document.querySelector(
+                ".scroll-progress"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                const scrollTop =
+                    window.scrollY;
+
+                const documentHeight =
+                    document.documentElement.scrollHeight
+                    -
+                    window.innerHeight;
+
+
+                const percentage =
+                    documentHeight > 0
+                    ?
+                    (scrollTop / documentHeight) * 100
+                    :
+                    0;
+
+
+                if (progress) {
+
+                    progress.style.width =
+                        percentage + "%";
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ===================================================== */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                function (entries) {
+
+                    entries.forEach(
+                        function (entry) {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "show"
+                                );
+
+                                revealObserver.unobserve(
+                                    entry.target
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold:
+                        0.15
+                }
+            );
+
+
+        revealElements.forEach(
+            function (element) {
+
+                revealObserver.observe(
+                    element
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           IMPACT NUMBER ANIMATION
+        ===================================================== */
+
+        const counterElements =
+            document.querySelectorAll(
+                "#impactDonations, #impactMeals, #impactCompleted, #impactBeneficiaries"
+            );
+
+
+        let countersStarted =
+            false;
+
+
+        const impactSection =
+            document.querySelector(
+                "#impact"
+            );
+
+
+        function animateCounters() {
+
+            if (countersStarted)
+                return;
+
+            countersStarted =
+                true;
+
+
+            counterElements.forEach(
+                function (element) {
+
+                    const target =
+                        parseInt(
+                            element.textContent
+                        ) || 0;
+
+
+                    let current =
+                        0;
+
+
+                    const duration =
+                        1200;
+
+                    const startTime =
+                        performance.now();
+
+
+                    function updateCounter(
+                        currentTime
+                    ) {
+
+                        const elapsed =
+                            currentTime -
+                            startTime;
+
+
+                        const progressValue =
+                            Math.min(
+                                elapsed / duration,
+                                1
+                            );
+
+
+                        const eased =
+                            1 -
+                            Math.pow(
+                                1 - progressValue,
+                                3
+                            );
+
+
+                        current =
+                            Math.floor(
+                                target * eased
+                            );
+
+
+                        element.textContent =
+                            current.toLocaleString();
+
+
+                        if (
+                            progressValue < 1
+                        ) {
+
+                            requestAnimationFrame(
+                                updateCounter
+                            );
+
+                        }
+
+                    }
+
+
+                    requestAnimationFrame(
+                        updateCounter
+                    );
+
+                }
+            );
+
+        }
+
+
+        if (impactSection) {
+
+            const impactObserver =
+                new IntersectionObserver(
+                    function (entries) {
+
+                        if (
+                            entries[0].isIntersecting
+                        ) {
+
+                            animateCounters();
+
+                            impactObserver.disconnect();
+                        }
+
+                    },
+                    {
+                        threshold:
+                            .3
+                    }
+                );
+
+
+            impactObserver.observe(
+                impactSection
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   FOODSHARE AI
+========================================================= */
+
+function toggleFoodShareAI() {
+
+    const windowElement =
+        document.getElementById(
+            "aiChatWindow"
+        );
+
+
+    if (!windowElement)
+        return;
+
+
+    windowElement.classList.toggle(
+        "active"
+    );
+
+
+    const input =
+        document.getElementById(
+            "aiChatInput"
+        );
+
+
+    if (
+        windowElement.classList.contains(
+            "active"
+        )
+    ) {
+
+        setTimeout(
+            function () {
+
+                if (input)
+                    input.focus();
+
+            },
+            300
+        );
+
+    }
+
+}
+
+
+function addAIMessage(
+    message,
+    type
+) {
+
+    const chatBody =
+        document.getElementById(
+            "aiChatBody"
+        );
+
+
+    if (!chatBody)
+        return;
+
+
+    const messageElement =
+        document.createElement(
+            "div"
+        );
+
+
+    messageElement.className =
+        "ai-message " + type;
+
+
+    messageElement.innerHTML =
+        message;
+
+
+    chatBody.appendChild(
+        messageElement
+    );
+
+
+    chatBody.scrollTop =
+        chatBody.scrollHeight;
+
+}
+
+
+function sendFoodShareMessage() {
+
+    const input =
+        document.getElementById(
+            "aiChatInput"
+        );
+
+
+    if (!input)
+        return;
+
+
+    const question =
+        input.value.trim();
+
+
+    if (!question)
+        return;
+
+
+    addAIMessage(
+        escapeHTML(question),
+        "user"
+    );
+
+
+    input.value = "";
+
+
+    const chatBody =
+        document.getElementById(
+            "aiChatBody"
+        );
+
+
+    const typing =
+        document.createElement(
+            "div"
+        );
+
+
+    typing.className =
+        "ai-message bot";
+
+
+    typing.innerHTML = `
+        <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+
+    chatBody.appendChild(
+        typing
+    );
+
+
+    chatBody.scrollTop =
+        chatBody.scrollHeight;
+
+
+    setTimeout(
+        function () {
+
+            typing.remove();
+
+
+            const answer =
+                getFoodShareAIAnswer(
+                    question
+                );
+
+
+            addAIMessage(
+                answer,
+                "bot"
+            );
+
+        },
+        800
+    );
+
+}
+
+
+function getFoodShareAIAnswer(
+    question
+) {
+
+    const q =
+        question.toLowerCase();
+
+
+    if (
+        q.includes("donate") ||
+        q.includes("food")
+    ) {
+
+        return `
+            🍱 To donate food, click
+            <strong>Donate Food</strong> or
+            <strong>Login / Sign Up</strong>,
+            create a donor account and add your
+            surplus food details.
+        `;
+
+    }
+
+
+    if (
+        q.includes("ngo") ||
+        q.includes("request")
+    ) {
+
+        return `
+            🏢 Verified NGOs can browse
+            available food donations and request
+            suitable donations through their dashboard.
+        `;
+
+    }
+
+
+    if (
+        q.includes("volunteer") ||
+        q.includes("pickup")
+    ) {
+
+        return `
+            🚚 Verified volunteers can view available
+            pickup requests, accept a task and update
+            the pickup status as they complete the process.
+        `;
+
+    }
+
+
+    if (
+        q.includes("work") ||
+        q.includes("process") ||
+        q.includes("how")
+    ) {
+
+        return `
+            ❤️ FoodShare follows a simple flow:
+            <strong>Donor → NGO → Volunteer → Distribution</strong>.
+            This helps coordinate surplus food and
+            community support.
+        `;
+
+    }
+
+
+    if (
+        q.includes("login") ||
+        q.includes("account") ||
+        q.includes("register")
+    ) {
+
+        return `
+            🔐 You can create an account using
+            <strong>Login / Sign Up</strong>.
+            Donors, NGOs and volunteers can register
+            according to their role.
+        `;
+
+    }
+
+
+    if (
+        q.includes("impact") ||
+        q.includes("benefit")
+    ) {
+
+        return `
+            🌱 FoodShare tracks donations, pickups,
+            completed distributions and beneficiaries
+            so the community impact can be measured.
+        `;
+
+    }
+
+
+    return `
+        🤖 I'm FoodShare AI. You can ask me about
+        <strong>donations, NGOs, volunteers,
+        pickups, registration or how FoodShare works.</strong>
+    `;
+
+}
+
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

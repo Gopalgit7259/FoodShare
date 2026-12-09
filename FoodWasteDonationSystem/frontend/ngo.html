@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Dashboard | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 FoodShare
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="#" id="ngoName">
+                NGO
+            </a>
+
+            <button
+                class="logout-btn"
+                id="ngoLogoutBtn"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="dashboard-container">
+
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <span class="badge">
+                    NGO DASHBOARD
+                </span>
+
+                <h1>
+                    Welcome, <span id="ngoWelcomeName">NGO</span>
+                </h1>
+
+                <p>
+                    Discover available food donations
+                    and request food for distribution.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🍱
+                </div>
+
+                <div>
+
+                    <h3 id="availableCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Available Donations
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <div>
+
+                    <h3 id="requestCount">
+                        0
+                    </h3>
+
+                    <p>
+                        My Requests
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🚚
+                </div>
+
+                <div>
+
+                    <h3 id="pickupCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Pickups
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🤝
+                </div>
+
+                <div>
+
+                    <h3 id="distributedCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Distributed
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTER -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span>
+                        FIND FOOD
+                    </span>
+
+                    <h2>
+                        Available Donations
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <div class="form-group">
+
+                    <label for="foodSearch">
+                        Search Food
+                    </label>
+
+                    <input
+                        type="text"
+                        id="foodSearch"
+                        placeholder="Search by food name..."
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="foodFilter">
+                        Food Type
+                    </label>
+
+                    <select id="foodFilter">
+
+                        <option value="">
+                            All Food Types
+                        </option>
+
+                        <option value="vegetarian">
+                            Vegetarian
+                        </option>
+
+                        <option value="non-vegetarian">
+                            Non-Vegetarian
+                        </option>
+
+                        <option value="mixed">
+                            Mixed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DONATION LIST -->
+
+        <section class="dashboard-card">
+
+            <div
+                id="ngoDonationList"
+                class="donation-list"
+            >
+
+                <div class="empty-state">
+
+                    <div>
+                        🍱
+                    </div>
+
+                    <h3>
+                        Loading donations...
+                    </h3>
+
+                    <p>
+                        Please wait while available
+                        donations are loaded.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+     MY REQUESTS
+     ========================================= -->
+
+<section class="dashboard-card">
+
+    <div class="card-heading">
+
+        <div>
+
+            <span>
+                REQUEST MANAGEMENT
+            </span>
+
+            <h2>
+                My Donation Requests
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="ngoRequestList"
+        class="donation-list"
+    >
+
+        <div class="empty-state">
+
+            <div>📋</div>
+
+            <h3>
+                Loading requests...
+            </h3>
+
+            <p>
+                Your donation requests will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+
+    <!-- FOOTER -->
+     <!-- =========================================
+     NGO DISTRIBUTION MANAGEMENT
+     ========================================= -->
+
+<section class="dashboard-section distribution-section">
+
+    <div class="distribution-header">
+
+        <span class="section-label">
+            FINAL DISTRIBUTION
+        </span>
+
+        <h2>
+            Distribution Management
+        </h2>
+
+        <p>
+            Manage delivered donations and record
+            the final distribution of food to beneficiaries.
+        </p>
+
+    </div>
+
+
+    <!-- DISTRIBUTION LIST -->
+
+    <div
+        id="distributionList"
+        class="distribution-list"
+    >
+
+        <div class="distribution-empty">
+
+            <div class="distribution-empty-icon">
+                📦
+            </div>
+
+            <h3>
+                Loading delivered donations...
+            </h3>
+
+            <p>
+                Please wait while we load your
+                delivered food donations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    <footer>
+
+        <div class="footer-logo">
+            🍲 FoodShare
+        </div>
+
+        <p>
+            Food Waste Donation & Distribution System
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodShare | Community Engagement Project
+        </p>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

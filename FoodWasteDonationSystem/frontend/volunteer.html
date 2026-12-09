@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer Dashboard | FoodShare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🍲 FoodShare
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="#" id="volunteerName">
+                Volunteer
+            </a>
+
+            <button
+                class="logout-btn"
+                id="volunteerLogoutBtn">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard-container">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <span class="badge">
+                    VOLUNTEER DASHBOARD
+                </span>
+
+                <h1>
+                    Welcome,
+                    <span id="volunteerWelcomeName">
+                        Volunteer
+                    </span>
+                </h1>
+
+                <p>
+                    Help collect donated food and
+                    deliver it to the requesting NGO.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="dashboard-stats">
+
+
+            <!-- AVAILABLE PICKUPS -->
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <div>
+
+                    <h3 id="availablePickupCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Available Pickups
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MY PICKUPS -->
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🚚
+                </div>
+
+                <div>
+
+                    <h3 id="myPickupCount">
+                        0
+                    </h3>
+
+                    <p>
+                        My Pickups
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLETED -->
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    📦
+                </div>
+
+                <div>
+
+                    <h3 id="completedPickupCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERIES -->
+
+            <div class="dashboard-stat">
+
+                <div class="stat-icon">
+                    🤝
+                </div>
+
+                <div>
+
+                    <h3 id="peopleHelpedCount">
+                        0
+                    </h3>
+
+                    <p>
+                        Deliveries
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= AVAILABLE PICKUPS ================= -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span>
+                        PICKUP OPPORTUNITIES
+                    </span>
+
+                    <h2>
+                        Available Pickup Requests
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="pickupList"
+                class="donation-list">
+
+                <div class="empty-state">
+
+                    <div>
+                        🚚
+                    </div>
+
+                    <h3>
+                        Loading pickup requests...
+                    </h3>
+
+                    <p>
+                        Available NGO requests will
+                        appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MY PICKUPS ================= -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span>
+                        MY ACTIVITIES
+                    </span>
+
+                    <h2>
+                        My Pickup Activities
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="myPickupList"
+                class="donation-list">
+
+                <div class="empty-state">
+
+                    <div>
+                        📦
+                    </div>
+
+                    <h3>
+                        No pickup activities yet
+                    </h3>
+
+                    <p>
+                        Pickups you accept will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🍲 FoodShare
+        </div>
+
+        <p>
+            Food Waste Donation & Distribution System
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodShare | Community Engagement Project
+        </p>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
